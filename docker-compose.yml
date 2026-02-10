@@ -1,0 +1,21 @@
+services:
+  dbt-bigquery:
+    build: .
+    container_name: dbt-bigquery
+    volumes:
+      # Mount your project so edits in VS Code are reflected live
+      - ./taxi_rides_ny:/usr/app/taxi_rides_ny
+      - ./notebooks:/usr/app/notebooks
+      - ./profiles.yml:/root/.dbt/profiles.yml
+      - ./credentials:/usr/app/credentials:ro
+    ports:
+      # Expose a port if you want to run Jupyter or a Python server
+      - "8888:8888"
+    environment:
+      - GOOGLE_APPLICATION_CREDENTIALS=/usr/app/credentials/service-account.json
+      - GCP_PROJECT=${GCP_PROJECT}
+      - BQ_DATASET=${BQ_DATASET}
+      - BQ_LOCATION=${BQ_LOCATION:-US}
+    env_file:
+      - .env    stdin_open: true
+    tty: true

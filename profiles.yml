@@ -1,0 +1,24 @@
+taxi_rides_ny:
+  target: dev
+  outputs:
+    dev:
+      type: bigquery
+      method: service-account
+      project: "{{ env_var('GCP_PROJECT') }}"
+      dataset: "{{ env_var('BQ_DATASET') }}"
+      location: "{{ env_var('BQ_LOCATION', 'US') }}"
+      keyfile: /usr/app/credentials/service-account.json
+      threads: 4
+      timeout_seconds: 300
+      retries: 3
+
+    prod:
+      type: bigquery
+      method: service-account
+      project: "{{ env_var('GCP_PROJECT') }}"
+      dataset: my_prod_dataset
+      location: "{{ env_var('BQ_LOCATION', 'US') }}"
+      keyfile: /usr/app/credentials/service-account.json
+      threads: 8
+      timeout_seconds: 300
+      retries: 3
