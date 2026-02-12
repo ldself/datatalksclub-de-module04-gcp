@@ -3,13 +3,23 @@ version: 2
 sources:
   - name: raw
     description: Raw taxi trip data from NYC TLC
-    database: taxi_rides_ny
-    schema: "{{ target.schema }}"
+    database: |
+      {%- if target.type == 'bigquery' -%}
+        {{ env_var('GCP_PROJECT', 'please-add-your-gcp-project-id-here') }}
+      {%- else -%}
+        taxi_rides_ny
+      {%- endif -%}
+    schema: |
+      {%- if target.type == 'bigquery' -%}
+        {{ env_var('BQ_DATASET') }}
+      {%- else -%}
+        prod
+      {%- endif -%}
     freshness:
       warn_after: {count: 24, period: hour}
       error_after: {count: 48, period: hour}
     tables:
-      - name: green_tripdata
+      - name: raw_green_tripdata
         description: Raw green taxi trip records
         loaded_at_field: lpep_pickup_datetime
         columns:
@@ -52,7 +62,7 @@ sources:
           - name: ehail_fee
             description: E-hail fee
 
-      - name: yellow_tripdata
+      - name: raw_yellow_tripdata
         description: Raw yellow taxi trip records
         loaded_at_field: tpep_pickup_datetime
         columns:
@@ -90,3 +100,21 @@ sources:
             description: Improvement surcharge
           - name: total_amount
             description: Total amount charged
+      - name: raw_fhv_tripdata
+        description: Raw fhv trip records
+        loaded_at_field: pickup_datetime
+        columns:
+          - name: dispatching_base_number
+            description: Base company affiliated with the trip (dispatching_base_number in raw data
+          - name: pickup_datetime
+            description: Date and time when the meter was engaged
+          - name: dropOff_datetime
+            description: Date and time when the meter was disengaged
+          - name: PUlocationID
+            description: TLC Taxi Zone where the meter was engaged
+          - name: DOlocationID
+            description: TLC Taxi Zone where the meter was disengaged
+          - name: SR_flag
+            description: Shared ride flag (Y/N)
+          - name: Affiliated_base_number
+            description: Base company affiliated with the trip (affiliated_base_number in raw data

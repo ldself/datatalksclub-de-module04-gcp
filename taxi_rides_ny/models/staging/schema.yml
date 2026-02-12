@@ -92,3 +92,24 @@ models:
         description: Total amount charged to passengers (does not include cash tips)
       - name: payment_type
         description: Payment method code (1=Credit card, 2=Cash, 3=No charge, 4=Dispute, 5=Unknown, 6=Voided)
+  - name: stg_fhv_tripdata
+    description: >
+      Staging model for for-hire vehicle (FHV) trip data. This model standardizes column names
+      and data types from the raw fhv_tripdata source, providing a clean foundation for downstream transformations.
+    columns:
+      - name: dispatching_base_number
+        description: Base company affiliated with the trip (dispatching_base_number in raw data)
+        data_tests:
+          - not_null
+      - name: pickup_datetime
+        description: Date and time when the meter was engaged
+      - name: dropoff_datetime
+        description: Date and time when the meter was disengaged
+      - name: pickup_location_id
+        description: TLC Taxi Zone where the meter was engaged
+      - name: dropoff_location_id
+        description: TLC Taxi Zone where the meter was disengaged
+      - name: shared_ride_flag
+        description: Shared ride flag (Y/N)
+      - name: affiliated_base_number
+        description: Base company affiliated with the trip (affiliated_base_number in raw data)

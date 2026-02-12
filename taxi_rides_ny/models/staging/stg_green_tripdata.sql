@@ -1,5 +1,5 @@
 with source as (
-    select * from {{ source('raw', 'green_tripdata') }}
+    select * from {{ source('raw', 'raw_green_tripdata') }}
 ),
 
 renamed as (
@@ -16,7 +16,7 @@ renamed as (
 
         -- trip info
         cast(store_and_fwd_flag as string) as store_and_fwd_flag,
-        cast(passenger_count as integer) as passenger_count,
+        {{ safe_cast('passenger_count', 'integer') }} as passenger_count,
         cast(trip_distance as numeric) as trip_distance,
         {{ safe_cast('trip_type', 'integer') }} as trip_type,
 

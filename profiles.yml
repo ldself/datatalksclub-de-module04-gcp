@@ -1,12 +1,12 @@
 taxi_rides_ny:
-  target: dev
+  target: prod
   outputs:
     dev:
       type: bigquery
       method: service-account
       project: "{{ env_var('GCP_PROJECT') }}"
-      dataset: "{{ env_var('BQ_DATASET') }}"
-      location: "{{ env_var('BQ_LOCATION', 'US') }}"
+      dataset: "{{ env_var('BQ_DATASET') }}-dev"
+      location: "{{ env_var('BQ_LOCATION', 'us-east1') }}"
       keyfile: /usr/app/credentials/service-account.json
       threads: 4
       timeout_seconds: 300
@@ -16,8 +16,8 @@ taxi_rides_ny:
       type: bigquery
       method: service-account
       project: "{{ env_var('GCP_PROJECT') }}"
-      dataset: my_prod_dataset
-      location: "{{ env_var('BQ_LOCATION', 'US') }}"
+      dataset: "{{ env_var('BQ_DATASET') }}"
+      location: "{{ env_var('BQ_LOCATION', 'us-east1') }}"
       keyfile: /usr/app/credentials/service-account.json
       threads: 8
       timeout_seconds: 300

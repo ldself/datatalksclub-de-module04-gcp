@@ -17,5 +17,6 @@ services:
       - BQ_DATASET=${BQ_DATASET}
       - BQ_LOCATION=${BQ_LOCATION:-US}
     env_file:
-      - .env    stdin_open: true
+      - .env
+    stdin_open: true
     tty: true
